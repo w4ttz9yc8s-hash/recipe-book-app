@@ -52,6 +52,7 @@
   box-shadow: 0px 0px 10px rgb(158, 158, 158, 0.2);
   overflow: hidden;
   cursor: pointer;
+  position: relative;
 }
 .recipe-container:hover {
   #recipe-image {
@@ -135,4 +136,23 @@
 }
 .filter-container i {
   margin-right: 10px;
+}
+
+/*low-calories-badge*/
+.low-calories-badge {
+  font-size: 0.7rem;
+  font-weight: bold;
+  position: absolute;
+  top: 7%;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(1, 171, 1, 0.9);
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: rgb(255, 255, 255);
+}
+.low-calories-badge i {
+  margin-right: 5px;
 }

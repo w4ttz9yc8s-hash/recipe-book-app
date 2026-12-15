@@ -1,17 +1,16 @@
-import { useState } from "react";
 
+const CALORIES_PARAM = "calories";
 
 /*------------------ FILTERS ---------------*/
-function Filter({ filterRecipes }) {
-
-    const [isActive, setActive] = useState("All");
+function Filter({ setSearchParams, activeFilter }) {
 
     const filters = ["All", "low","medium","high"]
 
     const handleFilterClicks = (filter) => {
-        filterRecipes(filter);
-        setActive(filter);
-    };
+        const newParams = new URLSearchParams(window.location.search)
+        filter === "All" ? newParams.delete(CALORIES_PARAM ) : newParams.set(CALORIES_PARAM , filter)
+        setSearchParams(newParams)
+    }
 
     return (
         <div className="filter-container">
@@ -19,7 +18,9 @@ function Filter({ filterRecipes }) {
             <div className="filters">
                 {
                     filters.map(filter =>
-                        <button className={isActive === filter ? "filter-btn active" : "filter-btn"}
+                        <button 
+                            key={filter}
+                            className={activeFilter === filter ? "filter-btn active" : "filter-btn"}
                             onClick={() => handleFilterClicks(filter)}>
                             {filter}
                         </button>
