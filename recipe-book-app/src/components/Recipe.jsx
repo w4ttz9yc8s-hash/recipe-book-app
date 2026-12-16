@@ -1,7 +1,7 @@
 
 /*------------------ RECIPE CARD ---------------*/
 
-function Recipe({recipe}) {
+function Recipe({recipe, handleDelete}) {
     return (
         <div className="recipe-container">
             <img src={recipe.image} height="200px" id="recipe-image"></img>
@@ -11,6 +11,7 @@ function Recipe({recipe}) {
                 <p><i className="fa-solid fa-utensils"></i>Servings {recipe.servings}</p>
             </div>
             <button className="view-recipe-btn">View Recipe <i className="fa-solid fa-arrow-right"></i></button>
+            <button onClick={() => handleDelete(recipe.id)}>Delete</button>
         </div>
         
     );
