@@ -1,10 +1,12 @@
 import { useState } from "react";
 import Recipe from "./Recipe";
 import Filter from "./Filter";
+import List from "./Lists";
 
 /*------------------ RECIPES CONTAINER ---------------*/
 function Receipes({recipesData}) {
     const [filteredRecipes, setFilteredRecipes] = useState(recipesData)
+    const [recipes, setRecipes] = useState(recipesData)
 
     const filters = {
         low: recipe => recipe.calories < 350,
@@ -13,18 +15,24 @@ function Receipes({recipesData}) {
     }
 
     const filterRecipes = (filter) => {
-        setFilteredRecipes(filter === "All" ? recipesData : recipesData.filter(filters[filter]))
+        setFilteredRecipes(filter === "All" ? recipes : recipes.filter(filters[filter]))
     }
+
+     const handleDelete = (id) => {
+    const updatedRecipes = recipes.filter(recipe => recipe.id !== id)
+
+    setRecipes(updatedRecipes)
+    setFilteredRecipes(updatedRecipes)
+}
 
     return (
         <div className="recipes-section">
             <h3 className="section-title" >All Our Recipes</h3>
             < Filter filterRecipes = {filterRecipes}/>
-            <div className="recipes-container">
-                {
-                    filteredRecipes.map( recipe => < Recipe key={recipe.id} recipe={recipe}/> )
-                }
-            </div> 
+            <List 
+            recipes={filteredRecipes}
+            handleDelete={handleDelete}
+            />
         </div>
           
     );

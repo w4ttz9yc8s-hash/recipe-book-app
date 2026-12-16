@@ -18,12 +18,15 @@ function Filter({ filterRecipes }) {
             <p><i className="fa-solid fa-sliders"></i> Filter</p>
             <div className="filters">
                 {
-                    filters.map(filter =>
-                        <button className={isActive === filter ? "filter-btn active" : "filter-btn"}
-                            onClick={() => handleFilterClicks(filter)}>
-                            {filter}
-                        </button>
-                    )
+                   filters.map(filter => 
+                   <button
+                    key={filter}
+                    className={isActive === filter ? "filter-btn active" : "filter-btn"}
+                    onClick={() => handleFilterClicks(filter)}
+                    >
+                    {filter}
+                    </button>
+)
                 }
             </div>
         </div>
