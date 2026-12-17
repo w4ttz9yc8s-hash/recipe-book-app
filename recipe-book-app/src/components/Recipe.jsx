@@ -13,7 +13,6 @@ function Recipe({recipe, handleDelete}) {
             <button className="view-recipe-btn">View Recipe <i className="fa-solid fa-arrow-right"></i></button>
             <button onClick={() => handleDelete(recipe.id)}>Delete</button>
         </div>
-        
     );
 }
 export default Recipe;
